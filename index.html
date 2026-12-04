@@ -138,7 +138,8 @@ h3.cat small{font-size:12px;color:var(--muted);font-weight:500}
 .admin input[type=password]{border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:16px;width:100%;margin:6px 0 10px}
 .admin input[type=file]{margin:6px 0 12px;font-size:15px}
 @media (min-width:700px){.hero h2{font-size:22px}main{padding-top:16px}}
-html,body,button,input,a,label{touch-action:manipulation}.qty button{width:40px;height:40px;font-size:22px}.qty input{width:38px;height:40px;font-size:16px}#cats{display:none!important}.prog{margin-bottom:0;padding-bottom:14px}</style>
+html,body,button,input,a,label{touch-action:manipulation}.qty button{width:40px;height:40px;font-size:22px}.qty input{width:38px;height:40px;font-size:16px}#cats{display:none!important}.prog{margin-bottom:0;padding-bottom:14px}.newshop{background:#fff4e5;border:2px dashed #f08c00;border-radius:12px;padding:10px 12px;margin:10px 0 4px;color:#7a3e00;font-size:15px;line-height:1.35}.newshop b{display:block;font-size:17px;color:#d9480f}.newshop small{display:block;font-size:12.5px;opacity:.85}
+</style>
 <script>
 /* หน้าสั่งของตัวใหม่: เรียกข้อมูลจากระบบเดิมผ่าน API (แทน google.script.run) */
 (function(){
@@ -160,7 +161,7 @@ html,body,button,input,a,label{touch-action:manipulation}.qty button{width:40px;
   window.google = { script: { run: runner(null, null) } };
   // ข้อมูลล่าสุดที่เคยโหลด (ในเครื่อง) หรือข้อมูลตั้งต้นในไฟล์ → โชว์ทันที แล้วค่อยอัปเดตสต๊อกจริงตามมา
   var cached = null; try { cached = JSON.parse(localStorage.getItem('kx_data') || 'null'); } catch (e) {}
-  window.__D = (cached && cached.d && Date.now() - cached.t < 3 * 86400000) ? cached.d : {"items":[{"cat":"รถพับ","size":"12 1/2 x 1.75 x 2 1/4","label":"A/V หัวงอ","price":70.0,"stock":100,"key":"TUBE-KEN-12"},{"cat":"รถพับ","size":"14 x 1.25/1.5","label":"A/V","price":70.0,"stock":32,"key":"TUBE-KEN-14-12515-AV"},{"cat":"รถพับ","size":"14 x 1.25/1.5","label":"F/V","price":70.0,"stock":40,"key":"TUBE-KEN-14-12515-FV"},{"cat":"รถพับ","size":"14 x 1.75/2.125","label":"A/V","price":70.0,"stock":13,"key":"TUBE-KEN-14-175-2125"},{"cat":"รถพับ","size":"16 x 1 3/8 (349)","label":"A/V","price":70.0,"stock":0,"key":"TUBE-KEN-349-AV"},{"cat":"รถพับ","size":"16 x 1 3/8 (349)","label":"F/V","price":70.0,"stock":0,"key":"TUBE-KEN-349-FV"},{"cat":"รถพับ","size":"16 x 1 3/8 (349)","label":"F/V 48L","price":75.0,"stock":37,"key":"TUBE-KEN-349-FV-48L"},{"cat":"รถพับ","size":"16 x 1 3/8 (349)","label":"F/V 60L","price":80.0,"stock":49,"key":"TUBE-KEN-349-FV-60L"},{"cat":"รถพับ","size":"16 x 1.25/1.5","label":"A/V","price":70.0,"stock":50,"key":"TUBE-KEN-16-12515-AV"},{"cat":"รถพับ","size":"16 x 1.25/1.5","label":"F/V","price":70.0,"stock":30,"key":"TUBE-KEN-16-12515-FV"},{"cat":"รถพับ","size":"16 x 1.75/2.125","label":"A/V","price":70.0,"stock":35,"key":"TUBE-KEN-16-175-2125"},{"cat":"รถพับ","size":"20 x 1.25/1.5 (406)","label":"A/V","price":70.0,"stock":108,"key":"TUBE-KEN-20-125-AV"},{"cat":"รถพับ","size":"20 x 1.25/1.5 (406)","label":"F/V","price":75.0,"stock":27,"key":"TUBE-KEN-20-125-FV"},{"cat":"รถพับ","size":"20 x 1.25/1.5 (406)","label":"F/V 48L","price":80.0,"stock":10,"key":"TUBE-KEN-406-48-FV"},{"cat":"รถพับ","size":"20 x 1.25/1.5 (406)","label":"F/V 60L","price":85.0,"stock":78,"key":"TUBE-KEN-406-60-FV"},{"cat":"รถพับ","size":"20 x 1-1/8 (451)","label":"F/V 48L","price":75.0,"stock":7,"key":"TUBE-KEN-451-48-FV"},{"cat":"รถพับ","size":"20 x 1-1/8 (451)","label":"F/V 60L","price":80.0,"stock":110,"key":"TUBE-KEN-451-60-FV"},{"cat":"รถพับ","size":"20 x 1.75/2.125","label":"A/V","price":70.0,"stock":95,"key":"TUBE-KEN-20-17521-AV"},{"cat":"รถพับ","size":"20 x 1.75/2.125","label":"F/V 48L","price":75.0,"stock":95,"key":"TUBE-KEN-20-175-48FV"},{"cat":"รถพับ","size":"20 x 2.30/2.40","label":"A/V","price":75.0,"stock":45,"key":"TUBE-KEN-20-230-AV"},{"cat":"เสือหมอบ","size":"700 x 18/23C","label":"F/V 48L","price":75.0,"stock":66,"key":"TUBE-KEN-700C-23-48"},{"cat":"เสือหมอบ","size":"700 x 18/23C","label":"F/V 60L","price":80.0,"stock":54,"key":"TUBE-KEN-700C-23-60"},{"cat":"เสือหมอบ","size":"700 x 18/23C","label":"F/V 80L","price":88.0,"stock":50,"key":"TUBE-KEN-700C-23-80"},{"cat":"เสือหมอบ","size":"700 x 23/25C","label":"F/V 48L","price":75.0,"stock":52,"key":"TUBE-KEN-700C-25-48"},{"cat":"เสือหมอบ","size":"700 x 23/25C","label":"F/V 60L","price":80.0,"stock":57,"key":"TUBE-KEN-700C-25-60"},{"cat":"เสือหมอบ","size":"700 x 23/25C","label":"F/V 80L","price":85.0,"stock":96,"key":"TUBE-KEN-700C-25-80"},{"cat":"เสือหมอบ","size":"700 x 28/32C","label":"F/V 48L","price":75.0,"stock":57,"key":"TUBE-KEN-700C-32-48"},{"cat":"เสือหมอบ","size":"700 x 28/32C","label":"F/V 60L","price":80.0,"stock":0,"key":"TUBE-KEN-700C-32-60"},{"cat":"เสือหมอบ","size":"700 x 28/32C","label":"F/V 80L","price":85.0,"stock":50,"key":"TUBE-KEN-700C-32-80"},{"cat":"เสือหมอบ","size":"700 x 35/43C","label":"F/V 60L","price":85.0,"stock":132,"key":"TUBE-KEN-700C-43-60,TUBE-KEN-700C-34-60"},{"cat":"เสือหมอบ","size":"700 x 35/43C","label":"F/V 80L","price":90.0,"stock":33,"key":"TUBE-KEN-700C-43-80"},{"cat":"เสือภูเขา","size":"26 x 1.9/2.125","label":"A/V","price":70.0,"stock":180,"key":"TUBE-KEN-26-19212-AV"},{"cat":"เสือภูเขา","size":"26 x 1.9/2.125","label":"F/V","price":75.0,"stock":89,"key":"TUBE-KEN-26-19212-FV"},{"cat":"เสือภูเขา","size":"27.5 x 1.95/2.125","label":"A/V","price":85.0,"stock":100,"key":"TUBE-KEN-275-195-AV"},{"cat":"เสือภูเขา","size":"27.5 x 1.95/2.125","label":"F/V","price":90.0,"stock":50,"key":"TUBE-KEN-275-195-FV"},{"cat":"เสือภูเขา","size":"29 x 1.9/2.3","label":"A/V","price":92.0,"stock":50,"key":"TUBE-KEN-29-1923-AV"},{"cat":"เสือภูเขา","size":"29 x 1.9/2.3","label":"F/V","price":98.0,"stock":50,"key":"TUBE-KEN-29-1923-FV"}],"eta":"","min":30,"pp":"826332266","oa":"@navabike1","post":["ดอนเมือง","สายไหม","หนองจอก","มีนบุรี","ลาดกระบัง","คลองสามวา","ต่างจังหวัด"],"postEta":"ส่งทางขนส่งเอกชน ได้ของภายในประมาณ 2 วัน","tel":"082-633-2266","cut":15.0,"hours":4.0,"discAt":50.0,"disc":100.0,"stockDate":"","snap":1};
+  window.__D = (cached && cached.d && Date.now() - cached.t < 3 * 86400000) ? cached.d : {"items":[{"cat":"รถพับ","size":"12 1/2 x 1.75 x 2 1/4","label":"A/V หัวงอ","price":70.0,"stock":100,"key":"TUBE-KEN-12"},{"cat":"รถพับ","size":"14 x 1.25/1.5","label":"A/V","price":70.0,"stock":32,"key":"TUBE-KEN-14-12515-AV"},{"cat":"รถพับ","size":"14 x 1.25/1.5","label":"F/V","price":70.0,"stock":40,"key":"TUBE-KEN-14-12515-FV"},{"cat":"รถพับ","size":"14 x 1.75/2.125","label":"A/V","price":70.0,"stock":13,"key":"TUBE-KEN-14-175-2125"},{"cat":"รถพับ","size":"16 x 1 3/8 (349)","label":"A/V","price":70.0,"stock":0,"key":"TUBE-KEN-349-AV"},{"cat":"รถพับ","size":"16 x 1 3/8 (349)","label":"F/V","price":70.0,"stock":0,"key":"TUBE-KEN-349-FV"},{"cat":"รถพับ","size":"16 x 1 3/8 (349)","label":"F/V 48L","price":75.0,"stock":37,"key":"TUBE-KEN-349-FV-48L"},{"cat":"รถพับ","size":"16 x 1 3/8 (349)","label":"F/V 60L","price":80.0,"stock":49,"key":"TUBE-KEN-349-FV-60L"},{"cat":"รถพับ","size":"16 x 1.25/1.5","label":"A/V","price":70.0,"stock":50,"key":"TUBE-KEN-16-12515-AV"},{"cat":"รถพับ","size":"16 x 1.25/1.5","label":"F/V","price":70.0,"stock":30,"key":"TUBE-KEN-16-12515-FV"},{"cat":"รถพับ","size":"16 x 1.75/2.125","label":"A/V","price":70.0,"stock":35,"key":"TUBE-KEN-16-175-2125"},{"cat":"รถพับ","size":"20 x 1.25/1.5 (406)","label":"A/V","price":70.0,"stock":108,"key":"TUBE-KEN-20-125-AV"},{"cat":"รถพับ","size":"20 x 1.25/1.5 (406)","label":"F/V","price":75.0,"stock":27,"key":"TUBE-KEN-20-125-FV"},{"cat":"รถพับ","size":"20 x 1.25/1.5 (406)","label":"F/V 48L","price":80.0,"stock":10,"key":"TUBE-KEN-406-48-FV"},{"cat":"รถพับ","size":"20 x 1.25/1.5 (406)","label":"F/V 60L","price":85.0,"stock":78,"key":"TUBE-KEN-406-60-FV"},{"cat":"รถพับ","size":"20 x 1-1/8 (451)","label":"F/V 48L","price":75.0,"stock":7,"key":"TUBE-KEN-451-48-FV"},{"cat":"รถพับ","size":"20 x 1-1/8 (451)","label":"F/V 60L","price":80.0,"stock":110,"key":"TUBE-KEN-451-60-FV"},{"cat":"รถพับ","size":"20 x 1.75/2.125","label":"A/V","price":70.0,"stock":95,"key":"TUBE-KEN-20-17521-AV"},{"cat":"รถพับ","size":"20 x 1.75/2.125","label":"F/V 48L","price":75.0,"stock":95,"key":"TUBE-KEN-20-175-48FV"},{"cat":"รถพับ","size":"20 x 2.30/2.40","label":"A/V","price":75.0,"stock":45,"key":"TUBE-KEN-20-230-AV"},{"cat":"เสือหมอบ","size":"700 x 18/23C","label":"F/V 48L","price":75.0,"stock":66,"key":"TUBE-KEN-700C-23-48"},{"cat":"เสือหมอบ","size":"700 x 18/23C","label":"F/V 60L","price":80.0,"stock":54,"key":"TUBE-KEN-700C-23-60"},{"cat":"เสือหมอบ","size":"700 x 18/23C","label":"F/V 80L","price":88.0,"stock":50,"key":"TUBE-KEN-700C-23-80"},{"cat":"เสือหมอบ","size":"700 x 23/25C","label":"F/V 48L","price":75.0,"stock":52,"key":"TUBE-KEN-700C-25-48"},{"cat":"เสือหมอบ","size":"700 x 23/25C","label":"F/V 60L","price":80.0,"stock":57,"key":"TUBE-KEN-700C-25-60"},{"cat":"เสือหมอบ","size":"700 x 23/25C","label":"F/V 80L","price":85.0,"stock":96,"key":"TUBE-KEN-700C-25-80"},{"cat":"เสือหมอบ","size":"700 x 28/32C","label":"F/V 48L","price":75.0,"stock":57,"key":"TUBE-KEN-700C-32-48"},{"cat":"เสือหมอบ","size":"700 x 28/32C","label":"F/V 60L","price":80.0,"stock":0,"key":"TUBE-KEN-700C-32-60"},{"cat":"เสือหมอบ","size":"700 x 28/32C","label":"F/V 80L","price":85.0,"stock":50,"key":"TUBE-KEN-700C-32-80"},{"cat":"เสือหมอบ","size":"700 x 35/43C","label":"F/V 60L","price":85.0,"stock":132,"key":"TUBE-KEN-700C-43-60,TUBE-KEN-700C-34-60"},{"cat":"เสือหมอบ","size":"700 x 35/43C","label":"F/V 80L","price":90.0,"stock":33,"key":"TUBE-KEN-700C-43-80"},{"cat":"เสือภูเขา","size":"26 x 1.9/2.125","label":"A/V","price":70.0,"stock":180,"key":"TUBE-KEN-26-19212-AV"},{"cat":"เสือภูเขา","size":"26 x 1.9/2.125","label":"F/V","price":75.0,"stock":89,"key":"TUBE-KEN-26-19212-FV"},{"cat":"เสือภูเขา","size":"27.5 x 1.95/2.125","label":"A/V","price":85.0,"stock":100,"key":"TUBE-KEN-275-195-AV"},{"cat":"เสือภูเขา","size":"27.5 x 1.95/2.125","label":"F/V","price":90.0,"stock":50,"key":"TUBE-KEN-275-195-FV"},{"cat":"เสือภูเขา","size":"29 x 1.9/2.3","label":"A/V","price":92.0,"stock":50,"key":"TUBE-KEN-29-1923-AV"},{"cat":"เสือภูเขา","size":"29 x 1.9/2.3","label":"F/V","price":98.0,"stock":50,"key":"TUBE-KEN-29-1923-FV"}],"eta":"","min":30,"pp":"826332266","oa":"@navabike1","post":["ดอนเมือง","สายไหม","หนองจอก","มีนบุรี","ลาดกระบัง","คลองสามวา","ต่างจังหวัด"],"postEta":"ส่งทางขนส่งเอกชน ได้ของภายในประมาณ 2 วัน","tel":"082-633-2266","cut":15.0,"hours":4.0,"firstMin":15,"discAt":50.0,"disc":100.0,"stockDate":"","snap":1};
   window.__STALE = true;
 })();
 </script>
@@ -2526,6 +2527,14 @@ const count = () => rows().reduce((a, r) => a + (cart[r.key] || 0), 0);
 const sub = () => rows().reduce((a, r) => a + (cart[r.key] || 0) * r.price, 0);
 const disc = () => (D && D.discAt && D.disc && count() >= D.discAt) ? D.disc : 0;
 const total = () => sub() - disc();
+/* โปรร้านใหม่: สั่งครั้งแรกขั้นต่ำน้อยกว่า (เช็คจากเบอร์โทร) · FIRST = null ยังไม่รู้, true ร้านใหม่, false เคยสั่งแล้ว */
+let FIRST = ls.get('kx_last2', null) ? false : null, firstTel = '';
+const promoOn = () => !!(D && D.firstMin && D.firstMin < D.min);
+const MIN = () => (promoOn() && FIRST !== false) ? D.firstMin : D.min;
+function checkFirst() {
+  if (!shop || !shop.tel || !promoOn()) return; const t = shop.tel.replace(/\D/g, ''); if (t === firstTel) return; firstTel = t;
+  try { google.script.run.withSuccessHandler(r => { if (r && r.ok) { FIRST = !!r.first; if (D && D.items) render(); } }).submitOrder({ check: shop.tel }); } catch (e) {}
+}
 
 /* บันทึกการเข้าชม: 1 แถวต่อการเปิด 1 ครั้ง ในแท็บ "การเข้าชม" */
 const VID = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -2564,7 +2573,7 @@ $('fOk').onclick = () => {
   const z = $('fZone').value;
   if (!n || t.replace(/\D/g, '').length < 9) { $('fErr').textContent = 'กรุณากรอกชื่อร้านและเบอร์โทร'; return; }
   if (!z) { $('fErr').textContent = 'กรุณาเลือกเขตของร้าน (ใช้กำหนดวิธีจัดส่ง)'; return; }
-  shop = { name: n, tel: t, addr: a, zone: z }; ls.set('kx_shop2', shop); $('shopSheet').classList.remove('on'); renderShop(); if (D && D.items) { render(); } if (!ADMIN) logV(true);
+  shop = { name: n, tel: t, addr: a, zone: z }; ls.set('kx_shop2', shop); $('shopSheet').classList.remove('on'); renderShop(); firstTel = ''; FIRST = ls.get('kx_last2', null) ? false : null; checkFirst(); if (D && D.items) { render(); } if (!ADMIN) logV(true);
 };
 
 document.addEventListener('click', e => {
@@ -2587,7 +2596,7 @@ function render() {
   const catId = c => 'cat' + cats.indexOf(c);
 
   let h = '<div class="hero"><div class="top"><img src="' + BOX + '" alt=""><div><h2>' + (isPost() ? 'ส่งฟรีถึงร้าน<br>ทาง<span>ไปรษณีย์</span>' : 'ส่งฟรีถึงร้าน<br>ภายใน <span>' + D.hours + ' ชั่วโมง</span>') + '</h2><p>ยางในกล่องแดง KENDA · คละไซส์ได้</p></div></div>'
-    + '<div class="chips"><span>📦 ขั้นต่ำ ' + D.min + ' เส้น</span>' + (isPost() ? '<span>🚚 ส่งขนส่งเอกชน</span>' : '<span>⏰ ตัดรอบ ' + D.cut + ':00 น.</span><span>🛵 ส่ง Lalamove</span>') + '<span>💳 จ่ายพร้อมเพย์</span></div>'
+    + (promoOn() && FIRST !== false ? '<div class="newshop">🆕 <b>ร้านใหม่ สั่งครั้งแรก ' + D.firstMin + ' เส้นก็ส่งฟรี!</b><small>ทดลองสั่งได้ครั้งแรกครั้งเดียว · ครั้งต่อไปขั้นต่ำ ' + D.min + ' เส้น</small></div>' : '') + '<div class="chips"><span>📦 ขั้นต่ำ ' + MIN() + ' เส้น</span>' + (isPost() ? '<span>🚚 ส่งขนส่งเอกชน</span>' : '<span>⏰ ตัดรอบ ' + D.cut + ':00 น.</span><span>🛵 ส่ง Lalamove</span>') + '<span>💳 จ่ายพร้อมเพย์</span></div>'
     + (D.discAt && D.disc ? '<div class="promo">🎉 โปรทดลอง: ครบ ' + D.discAt + ' เส้น ลดเพิ่ม ' + D.disc + ' บาท</div>' : '')
     + '<div class="eta">' + esc(isPost() ? postEta() : D.eta) + '</div></div>';
   if (last && last.items && last.items.length) h += '<button class="again" id="again">🔁 สั่งเหมือนครั้งก่อน <small style="font-weight:500">(' + last.items.reduce((a, x) => a + x[1], 0) + ' เส้น · ' + esc(last.date) + ')</small></button>';
@@ -2620,18 +2629,18 @@ function render() {
   totals();
 }
 function totals() {
-  const n = count(), t = total(), full = n >= D.min, hasDisc = D.discAt && D.disc && D.discAt > D.min;
-  const goal = hasDisc ? D.discAt : D.min;
+  const n = count(), t = total(), full = n >= MIN(), hasDisc = D.discAt && D.disc && D.discAt > MIN();
+  const goal = hasDisc ? D.discAt : MIN();
   $('prog').className = 'prog' + (full ? ' full' : '');
   let msg, hint;
-  if (!full) { msg = '🛒 เลือกแล้ว ' + n + ' เส้น'; hint = 'อีก ' + (D.min - n) + ' เส้น ส่งฟรี'; }
+  if (!full) { msg = '🛒 เลือกแล้ว ' + n + ' เส้น'; hint = 'อีก ' + (MIN() - n) + ' เส้น ส่งฟรี' + (MIN() < D.min ? ' (ร้านใหม่)' : ''); }
   else if (hasDisc && n < D.discAt) { msg = '✅ ส่งฟรีแล้ว · ' + n + ' เส้น'; hint = 'อีก ' + (D.discAt - n) + ' เส้น ลด ' + D.disc + '฿'; }
   else if (disc()) { msg = '🎉 ส่งฟรี + ลด ' + D.disc + ' บาท'; hint = n + ' เส้น'; }
   else { msg = isPost() ? '✅ ส่งฟรีทางไปรษณีย์' : '✅ ส่งฟรีภายใน ' + D.hours + ' ชม.'; hint = n + ' เส้น'; }
-  const mk = hasDisc ? '<span class="mk' + (n >= D.min ? ' on' : '') + '" style="left:' + (D.min / goal * 100) + '%"></span><span class="mk end' + (n >= goal ? ' on' : '') + '"></span>' : '';
+  const mk = hasDisc ? '<span class="mk' + (n >= MIN() ? ' on' : '') + '" style="left:' + (MIN() / goal * 100) + '%"></span><span class="mk end' + (n >= goal ? ' on' : '') + '"></span>' : '';
   $('prog').innerHTML = '<div class="msg"><span>' + msg + '</span><em>' + hint + '</em></div><div class="bar"><i style="width:' + Math.min(100, n / goal * 100) + '%"></i>' + mk + '</div>';
   $('ft').innerHTML = n + ' เส้น' + (disc() ? ' · ลด ' + fmt(disc()) : '') + '<b>' + fmt(t) + '</b>';
-  $('go').disabled = !full; $('go').textContent = full ? 'ชำระเงิน →' : 'ขั้นต่ำ ' + D.min + ' เส้น';
+  $('go').disabled = !full; $('go').textContent = full ? 'ชำระเงิน →' : 'ขั้นต่ำ ' + MIN() + ' เส้น';
   trackCart(n);
 }
 function setQ(k, v) {
@@ -2657,7 +2666,7 @@ $('go').onclick = () => {
   const items = rows().filter(r => cart[r.key] > 0).map(r => ({ key: r.key, qty: cart[r.key] }));
   $('go').disabled = true; $('go').textContent = 'กำลังบันทึก…';
   google.script.run.withSuccessHandler(res => {
-    if (!res.ok) { totals(); showErr(res.msg + ' · กำลังโหลดสต๊อกใหม่'); load(); return; }
+    if (!res.ok) { if (res.first === false) FIRST = false; totals(); showErr(res.msg + ' · กำลังโหลดสต๊อกใหม่'); load(); return; }
     orderNo = res.no; vOrdered = true; V = { status: 'กดชำระเงินแล้ว', qty: res.n, no: res.no }; logV(true); totals();
     const L = rows().filter(r => cart[r.key] > 0);
     $('ono').textContent = 'เลขที่ ' + res.no;
@@ -2676,7 +2685,7 @@ $('go').onclick = () => {
 $('sendline').addEventListener('click', () => {
   V.status = 'ส่งออเดอร์เข้า LINE แล้ว'; logV(true);
   const d = new Date();
-  ls.set('kx_last2', { date: d.getDate() + '/' + (d.getMonth() + 1), items: rows().filter(r => cart[r.key] > 0).map(r => [r.key, cart[r.key]]) });
+  FIRST = false; ls.set('kx_last2', { date: d.getDate() + '/' + (d.getMonth() + 1), items: rows().filter(r => cart[r.key] > 0).map(r => [r.key, cart[r.key]]) });
   setTimeout(() => { orderNo = ''; cart = {}; $('pay').classList.remove('on'); load(); }, 1500);
 });
 $('copytxt').onclick = async () => {
@@ -2690,7 +2699,7 @@ function load() {
   const pre = window.__D; window.__D = null;
   const ok = d => {
     D = d; Object.keys(cart).forEach(k => { const r = d.items.find(x => x.key === k); if (!r || r.stock <= 0) delete cart[k]; else cart[k] = Math.min(cart[k], r.stock); });
-    render();
+    render(); checkFirst();
     if (shop && !shop.zone && !ADMIN && !window.__askedZone) { window.__askedZone = 1; openShop(); $('fErr').textContent = 'เพิ่มเติม: กรุณาเลือกเขตของร้าน เพื่อให้ระบบเลือกวิธีจัดส่งให้ถูก'; }
   };
   if (pre && pre.items) { ok(pre); if (!window.__STALE) return; window.__STALE = false; }
